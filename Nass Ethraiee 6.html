@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس الصفات الجسدية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Fredoka:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2980b9;
+            --success: #27ae60;
+            --error: #c0392b;
+            --bg: #fdfbf7;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Scheherazade New', serif;
+            background-color: var(--bg);
+            color: #2c3e50;
+            margin: 0;
+            padding: 20px;
+            font-size: 26px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* تنسيق العناوين والتعليمات */
+        h2 { color: var(--primary); margin-bottom: 10px; font-weight: bold; }
+
+        .instruction-box {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-right: 6px solid var(--primary);
+        }
+
+        .ar-inst {
+            display: block;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .en-inst {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16px;
+            color: #7f8c8d;
+            display: block;
+            direction: ltr;
+            text-align: right; 
+            margin-top: 5px;
+        }
+
+        /* تنسيق النص الإثرائي */
+        .reading-text {
+            background-color: #fff9c4;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #f9e79f;
+            margin-bottom: 40px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        /* تنسيق الأسئلة */
+        .quiz-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+        }
+
+        .question-item {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 20px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.95em;
+        }
+
+        .options label:hover { background: #ecf0f1; }
+        .options input { margin-left: 10px; transform: scale(1.3); }
+
+        /* تنسيق التصحيح */
+        .correct-mark {
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .underline-correct {
+            border-bottom: 3px solid var(--success);
+            color: var(--success);
+            font-weight: bold;
+            padding-bottom: 2px;
+        }
+        
+        .wrong-choice {
+            text-decoration: line-through;
+            color: var(--error);
+            opacity: 0.6;
+        }
+
+        /* رسالة النتيجة */
+        .result-box {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #f4f6f7;
+            display: none;
+        }
+        .result-ar { font-weight: bold; color: var(--primary); display: block; }
+        .result-en { font-family: 'Fredoka', sans-serif; font-size: 0.6em; color: #7f8c8d; display: block; margin-top: 5px; direction: ltr;}
+
+        /* تعليمات القلم الأخضر */
+        .sa-box {
+            background-color: #eafaf1; /* خلفية خضراء فاتحة جداً */
+            border: 2px dashed #27ae60;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .sa-title { color: #27ae60; font-weight: bold; font-size: 1.1em; margin-bottom: 10px; display: block;}
+        .sa-text-en { font-family: 'Fredoka', sans-serif; font-size: 0.7em; color: #27ae60; display: block; direction: ltr; margin-top: 5px;}
+
+        /* الأزرار */
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover { transform: scale(1.05); background: #1f618d; }
+
+        /* اللعبة */
+        .game-area {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .game-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Scheherazade New', serif;
+        }
+        .game-btn:hover { border-color: var(--primary); background: #ebf5fb; }
+        
+        .game-q-en {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.6em;
+            color: #95a5a6;
+            display: block;
+            direction: ltr; 
+            margin-top: 5px;
+        }
+
+        /* كتبي */
+        .kotobi-box {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+        }
+        .kotobi-box h2 { color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.1); }
+        .kotobi-box .en-inst { color: #eafaf1; direction: ltr; text-align: center; }
+        .kotobi-link {
+            display: inline-block;
+            background: white;
+            color: #2980b9;
+            text-decoration: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="instruction-box">
+        <span class="ar-inst">اقرأ النص جيدًا ثم أجب عن الأسئلة التالية:</span>
+        <span class="en-inst">Read the text carefully, then answer the following questions:</span>
+    </div>
+
+    <div class="reading-text">
+        <p>
+            مَرْحَبًا، أَنا اسْمي خالِد. أَنا مِنْ كَنَدا، ولَكِن أَسْكُنُ مَعَ أُسْرَتي في مَدينَةِ دُبَيّ الجَميلَةِ. أَنا طالِبٌ مُجْتَهِدٌ أَدْرُسُ في الصَّفِّ السّابِعِ، وأُحِبُّ مَدْرَسَتي كَثيرًا. أَنا وَلَدٌ نَشيطٌ، أُحِبُّ الرِّياضَةَ، لِذَلِكَ أَذْهَبُ إِلى النّادي كُلَّ يَوْمِ جُمْعَةٍ وأَلْعَبُ كُرَةِ القَدَمِ مَعَ أَصْدِقائي.
+        </p>
+        <p>
+            أَنا طَويلٌ ولَوْنُ شَعْري أَسْوَدُ. أَعيشُ مَعَ أُسْرَةٍ لَطيفَةٍ؛ أَبي رَجُلٌ طَويلٌ وقَوِيٌّ، وهُوَ يَعْمَلُ طَبيبًا، وشَعْرُهُ أَسْوَدُ أَيْضًا. أُمِّي امْرَأَةٌ جَميلَةٌ ونَحيفَةٌ، هِيَ غَيْرُ سَمينَةٍ، ولَوْنُ شَعْرِها أَشْقَرُ وناعِمٌ. لَدَيَّ أُخْتٌ صَغيرَةٌ اسْمُها "نور"، هِيَ قَصيرَةٌ وشَعْرُها أَشْقَرُ مِثْلَ أُمِّي، وأَخي الكَبيرُ "ماجِد" هُوَ ذَكِيٌّ وطَويلٌ. نَحْنُ نُحِبُّ بَعْضَنا كَثيرًا.
+        </p>
+    </div>
+
+    <div class="quiz-card" id="quiz-area">
+        
+        <div class="question-item" id="q1">
+            <div class="question-text">١- من أَيْنَ خَالِد؟</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="wrong"> أ- من فَرنسا</label>
+                <label><input type="radio" name="q1" value="wrong"> ب- من دُبَي</label>
+                <label id="q1-correct"><input type="radio" name="q1" value="correct"> ج- من كَنَدَا</label>
+                <label><input type="radio" name="q1" value="wrong"> د- من النَّادِي</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q2">
+            <div class="question-text">٢- مَتَى يَذْهَبُ خالِدٌ إِلى النّادي؟</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="wrong"> أ- كُلَّ يَوْمِ سَبْتٍ</label>
+                <label id="q2-correct"><input type="radio" name="q2" value="correct"> ب- كُلَّ يَوْمِ جُمْعَةٍ</label>
+                <label><input type="radio" name="q2" value="wrong"> ج- كُلَّ يَوْمٍ</label>
+                <label><input type="radio" name="q2" value="wrong"> د- في الصَّباحِ</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q3">
+            <div class="question-text">٣- ما مَعْنى جُمْلَة "الأُمُّ غَيْرُ سَمينَةٍ"؟</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="wrong"> أ- الأُمُّ قَوِيَّةٌ</label>
+                <label><input type="radio" name="q3" value="wrong"> ب- الأُمُّ قَصيرَةٌ</label>
+                <label id="q3-correct"><input type="radio" name="q3" value="correct"> ج- الأُمُّ نَحيفَةٌ</label>
+                <label><input type="radio" name="q3" value="wrong"> د- الأُمُّ طَويلَةٌ</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q4">
+            <div class="question-text">٤- _________________ لَونُ شَعْرِها أشْقَر</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="wrong"> أ- الأَبُ</label>
+                <label><input type="radio" name="q4" value="wrong"> ب- خالِدٌ</label>
+                <label><input type="radio" name="q4" value="wrong"> ج- ماجِدٌ</label>
+                <label id="q4-correct"><input type="radio" name="q4" value="correct"> د– نور</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q5">
+            <div class="question-text">٥- "أَخي ماجِد طَويلٌ"... هو غَيرُ _______________</div>
+            <div class="options">
+                <label id="q5-correct"><input type="radio" name="q5" value="correct"> أ- قَصيرٌ</label>
+                <label><input type="radio" name="q5" value="wrong"> ب- نَحيفٌ</label>
+                <label><input type="radio" name="q5" value="wrong"> ج- كَبيرٌ</label>
+                <label><input type="radio" name="q5" value="wrong"> د- جَميلٌ</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q6">
+            <div class="question-text">٦- هَذِهِ أُمِّي، ________ امْرَأَةٌ لَطيفَةٌ</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="wrong"> أ- هُوَ</label>
+                <label><input type="radio" name="q6" value="wrong"> ب- نَحْنُ</label>
+                <label><input type="radio" name="q6" value="wrong"> ج- أَنا</label>
+                <label id="q6-correct"><input type="radio" name="q6" value="correct"> د- هِيَ</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q7">
+            <div class="question-text">٧- ما الصِّفَةُ الَّتي يَشْتَرِكُ فيها كُلٌّ مِنْ "خالِد" و"الأَب" و" ماجِد"؟</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="wrong"> أ- شَعْرُهُمْ أَشْقَر</label>
+                <label><input type="radio" name="q7" value="wrong"> ب- يَلْعَبونَ كُرَةَ القَدَمِ</label>
+                <label id="q7-correct"><input type="radio" name="q7" value="correct"> ج- طِوالُ</label>
+                <label><input type="radio" name="q7" value="wrong"> د- أَطِبّاء</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q8">
+            <div class="question-text">٨- لِمَاذا خَالد نَشِيط؟ لِأَنَّهُ</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="wrong"> أ- يَأْكُلُ كَثيرًا</label>
+                <label id="q8-correct"><input type="radio" name="q8" value="correct"> ب- يَذْهَبُ إلى النَّادِي</label>
+                <label><input type="radio" name="q8" value="wrong"> ج- يَسْكُنُ في دبي</label>
+                <label><input type="radio" name="q8" value="wrong"> د- أَسود الشعر</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q9">
+            <div class="question-text">٩- الأبُ _________________________</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="wrong"> أ - الأَبُ جَميلَةٌ وشَعْرُها أَشْقَرُ</label>
+                <label id="q9-correct"><input type="radio" name="q9" value="correct"> ب- الأَبُ طَويلٌ وشَعْرُهُ ناعِمٌ</label>
+                <label><input type="radio" name="q9" value="wrong"> ج- الأَبُ نَحيفَةٌ وهُوَ قَصيرٌ</label>
+                <label><input type="radio" name="q9" value="wrong"> د - الأَبُ تَسْكُنُ في البَيْتِ</label>
+            </div>
+        </div>
+
+        <div class="question-item" id="q10">
+            <div class="question-text">١٠- إِحدى الجمل التالية خَطَأ:</div>
+            <div class="options">
+                <label><input type="radio" name="q10" value="wrong"> أ - الأَبُ يَعْمَلُ طَبيبًا</label>
+                <label><input type="radio" name="q10" value="wrong"> ب- خالِدٌ يَلْعَبُ كُرَةَ القَدَمِ</label>
+                <label id="q10-correct"><input type="radio" name="q10" value="correct"> ج- نور شَعْرُها أَسْوَدُ</label>
+                <label><input type="radio" name="q10" value="wrong"> د - ماجِدٌ هُوَ الأَخُ الكَبيرُ</label>
+            </div>
+        </div>
+
+        <button class="btn" onclick="checkQuiz()">تحقق من الإجابات (Check Answers)</button>
+        
+        <div id="quiz-msg-box" class="result-box">
+            <span id="msg-ar" class="result-ar"></span>
+            <span id="msg-en" class="result-en"></span>
+        </div>
+
+        <div class="sa-box">
+            <span class="sa-title">📝 تعليمات ما بعد الحل:</span>
+            <p style="margin: 5px 0;">
+                الآن، صحح إجاباتك باستخدام <b>القلم الأخضر</b>، ثم اكتب <b>S.A</b> (تقييم ذاتي).
+            </p>
+            <span class="sa-text-en">
+                Now, correct your answers using a <b>Green Pen</b>, then write <b>S.A</b> (Self Assessment).
+            </span>
+        </div>
+
+    </div>
+
+    <div class="instruction-box" style="border-right-color: #f39c12;">
+        <span class="ar-inst">لعبة: اختر الصورة أو الكلمة المناسبة!</span>
+        <span class="en-inst">Game: Choose the correct picture or word!</span>
+    </div>
+
+    <div class="quiz-card" style="text-align: center;">
+        <div id="game-icon" style="font-size: 5rem; margin-bottom: 10px;">🤔</div>
+        
+        <div id="game-question-container">
+            <p id="game-q-ar" style="font-size: 1.3em; font-weight: bold; margin: 0;"></p>
+            <span id="game-q-en" class="game-q-en"></span>
+        </div>
+        
+        <div class="game-area" id="game-options">
+            </div>
+        <p id="game-feedback" style="margin-top: 20px; font-weight: bold; min-height: 30px;"></p>
+    </div>
+
+    <div class="kotobi-box">
+        <h2>📚 وقت القراءة والمرح</h2>
+        <span class="en-inst">Reading and Fun Time</span>
+        <p style="font-size: 1.1em;">
+            أنتم قراء رائعون! لنمضي وقتاً ممتعاً في رحلة بين الكتب.
+            <br>
+            نصيحتي لكم: اختاروا قصصاً تحتوي على صور كثيرة، وحاولوا وصف الشخصيات كما فعلنا اليوم.
+        </p>
+        <a href="https://read.kutubee.com/login" target="_blank" class="kotobi-link">الذهاب إلى منصة كتبي (Go to Kotobi)</a>
+    </div>
+
+</div>
+
+<script>
+    // --- 1. منطق تصحيح الأسئلة ---
+    function checkQuiz() {
+        const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+        let correctCount = 0;
+
+        questions.forEach(qId => {
+            const container = document.getElementById(qId);
+            const selected = container.querySelector('input[name="'+qId+'"]:checked');
+            const correctLabel = document.getElementById(qId + '-correct');
+            
+            container.querySelectorAll('label').forEach(l => {
+                l.classList.remove('underline-correct', 'wrong-choice');
+                const mark = l.querySelector('.correct-mark');
+                if(mark) mark.remove();
+            });
+
+            if (selected) {
+                if (selected.value === 'correct') {
+                    const mark = document.createElement('span');
+                    mark.className = 'correct-mark';
+                    mark.innerText = '✔';
+                    selected.parentElement.prepend(mark);
+                    correctCount++;
+                } else {
+                    selected.parentElement.classList.add('wrong-choice');
+                    correctLabel.classList.add('underline-correct');
+                }
+            } else {
+                correctLabel.classList.add('underline-correct');
+            }
+        });
+
+        // رسالة النتيجة ثنائية اللغة
+        const msgBox = document.getElementById('quiz-msg-box');
+        const msgAr = document.getElementById('msg-ar');
+        const msgEn = document.getElementById('msg-en');
+        
+        msgBox.style.display = "block";
+        msgAr.innerText = `أحسنت المحاولة! لقد أجبت بشكل صحيح على ${correctCount} من 10.`;
+        msgEn.innerText = `Great effort! You answered ${correctCount} out of 10 correctly.`;
+    }
+
+    // --- 2. بيانات اللعبة الشاملة (مدققة لغوياً: مذكر) ---
+    const allGameQuestions = [
+        // الألوان (مذكر)
+        { q: "ما لون هذا القلب؟", en: "What is the color of this heart?", icon: "❤️", correct: "أَحْمَر", options: ["أَحْمَر", "أَزْرَق", "أَخْضَر"] },
+        { q: "ما لون الليمون؟", en: "What is the color of the lemon?", icon: "🍋", correct: "أَصْفَر", options: ["بُنّي", "أَصْفَر", "وَرْدي"] },
+        { q: "ما لون هذا العشب؟", en: "What is the color of this grass?", icon: "🌿", correct: "أَخْضَر", options: ["أَحْمَر", "أَخْضَر", "أَزْرَق"] },
+        { q: "ما لون البحر؟", en: "What is the color of the sea?", icon: "🌊", correct: "أَزْرَق", options: ["أَصْفَر", "أَزْرَق", "أَبْيَض"] },
+        
+        // التعديل هنا: استخدام الغراب للون الأسود
+        { q: "ما لون هذا الغراب؟", en: "What is the color of this crow?", icon: "🐦‍⬛", correct: "أَسْوَد", options: ["أَبْيَض", "أَسْوَد", "أَشْقَر"] },
+        
+        { q: "ما لون الثلج؟", en: "What is the color of snow?", icon: "❄️", correct: "أَبْيَض", options: ["أَسْوَد", "أَبْيَض", "بُنّي"] },
+        { q: "شعر هذا الولد لونه...", en: "This boy's hair color is...", icon: "👱", correct: "أَشْقَر", options: ["أَشْقَر", "أَخْضَر", "أَزْرَق"] },
+        { q: "لون الخشب...", en: "The color of wood is...", icon: "🪵", correct: "بُنّي", options: ["أَصْفَر", "بُنّي", "أَحْمَر"] },
+
+        // الصفات (Adjectives) - مراعاة التذكير والتأنيث
+        { q: "هذا الرجل...", en: "This man is...", icon: "👨", correct: "طَويل", options: ["قَصير", "طَويل", "صَغير"] },
+        { q: "عكس كلمة طويل...", en: "Opposite of tall...", icon: "📏", correct: "قَصير", options: ["طَويل", "قَصير", "جَميل"] },
+        { q: "الفيل حيوان...", en: "The elephant is...", icon: "🐘", correct: "سَمين", options: ["نَحيف", "سَمين", "ضَعيف"] },
+        { q: "هذا العود...", en: "This stick is...", icon: "🥢", correct: "نَحيف", options: ["سَمين", "نَحيف", "كَبير"] },
+        { q: "الحوت حيوان...", en: "The whale is...", icon: "🐳", correct: "كَبير", options: ["صَغير", "كَبير", "نَحيف"] },
+        { q: "هذا العصفور...", en: "This bird is...", icon: "🐦", correct: "صَغير", options: ["كَبير", "طَويل", "صَغير"] },
+        { q: "هذا البطل...", en: "This hero is...", icon: "💪", correct: "قَوِيّ", options: ["ضَعيف", "قَوِيّ", "قَصير"] },
+        { q: "المريض جسمه...", en: "The patient's body is...", icon: "🤒", correct: "ضَعيف", options: ["قَوِيّ", "ضَعيف", "كَبير"] },
+        { q: "هذه البنت...", en: "This girl has...", icon: "💇‍♀️", correct: "شَعْرُها ناعِم", options: ["شَعْرُها ناعِم", "قَصير", "أَزْرَق"] },
+        
+        // التعديل هنا: استخدام الهلال للقمر
+        { q: "القمر في السماء...", en: "The moon in the sky is...", icon: "🌙", correct: "جَميل", options: ["قَوِيّ", "جَميل", "سَمين"] },
+
+        // أعضاء الجسم (Body Parts)
+        { q: "ما هذا؟", en: "What is this?", icon: "😃", correct: "وَجْه", options: ["يَد", "وَجْه", "قَدَم"] },
+        { q: "أين القبعة؟ على الـ...", en: "Where is the hat? On the...", icon: "🧢", correct: "رَأْس", options: ["رَأْس", "يَد", "عَيْن"] },
+        { q: "ما هذه؟", en: "What is this?", icon: "👁️", correct: "عَيْن", options: ["أُذُن", "عَيْن", "شَعْر"] },
+        { q: "نستخدمها للكتابة", en: "We use it to write", icon: "✍️", correct: "يَد", options: ["قَدَم", "يَد", "وَجْه"] },
+        { q: "نمشي على...", en: "We walk on...", icon: "🦶", correct: "قَدَم", options: ["رَأْس", "يَد", "قَدَم"] },
+        { q: "نمشط بالمشط الـ...", en: "We comb the...", icon: "🪮", correct: "شَعْر", options: ["عَيْن", "شَعْر", "يَد"] }
+    ];
+
+    // خلط الأسئلة لضمان التنوع عند التحديث
+    let shuffledQuestions = allGameQuestions.sort(() => Math.random() - 0.5);
+    let gameIndex = 0;
+
+    function loadGame() {
+        if (gameIndex >= shuffledQuestions.length) {
+            document.getElementById('game-icon').innerText = "🎉";
+            document.getElementById('game-q-ar').innerText = "ممتاز! أنهيت كل الأسئلة.";
+            document.getElementById('game-q-en').innerText = "Excellent! You finished all questions.";
+            document.getElementById('game-options').innerHTML = '<button class="btn" onclick="location.reload()">العب مرة أخرى (Play Again)</button>';
+            document.getElementById('game-feedback').innerText = "";
+            return;
+        }
+
+        const data = shuffledQuestions[gameIndex];
+        
+        // عرض البيانات
+        document.getElementById('game-icon').innerText = data.icon;
+        document.getElementById('game-q-ar').innerText = data.q;
+        document.getElementById('game-q-en').innerText = data.en;
+        
+        const container = document.getElementById('game-options');
+        container.innerHTML = '';
+
+        // خلط الخيارات
+        let opts = [...data.options].sort(() => Math.random() - 0.5);
+
+        opts.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.className = 'game-btn';
+            btn.innerText = opt;
+            btn.onclick = () => {
+                if(opt === data.correct) {
+                    btn.style.background = "#d4edda";
+                    btn.style.borderColor = "green";
+                    document.getElementById('game-feedback').innerText = "إجابة صحيحة! ✅";
+                    document.getElementById('game-feedback').style.color = "green";
+                    setTimeout(() => {
+                        gameIndex++;
+                        loadGame();
+                    }, 1000);
+                } else {
+                    btn.style.background = "#f8d7da";
+                    btn.style.borderColor = "red";
+                    document.getElementById('game-feedback').innerText = "حاول مرة أخرى ❌";
+                    document.getElementById('game-feedback').style.color = "red";
+                }
+            };
+            container.appendChild(btn);
+        });
+        document.getElementById('game-feedback').innerText = "";
+    }
+
+    // بدء اللعبة
+    loadGame();
+</script>
+
+</body>
+</html>
